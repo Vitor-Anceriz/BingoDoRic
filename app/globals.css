@@ -1,0 +1,71 @@
+:root {
+  --background: url("../assets/background.svg");
+  --foreground: #171717;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--foreground);
+  background: center / cover no-repeat var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+
+nav>ul {
+  color: white;
+  font-size: 20pt;
+  list-style: none;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
+
+input,
+button {
+  color: black;
+  background-color: white;
+  border: 1px solid black;
+}
+
+footer {
+  background-color: rgb(37, 36, 36);
+  color: white;
+  width: 100%;
+  height: 100%;
+  padding: 15px;
+}
+
+.title {
+  color: aquamarine;
+  text-align: center;
+  font-size: 42pt;
+  margin: 25px;
+  text-shadow: 1px 1px 2px red,
+    0 0 1em aquamarine,
+    0 0 0.2em aqua;
+}
