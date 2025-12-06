@@ -1,3 +1,4 @@
+"use client";
 import BingoCell from "./BingoCell";
 import styles from "./BingoCard.module.css";
 import { Word } from "@/app/models/GameModel";
@@ -7,8 +8,7 @@ const BingoRow: React.FC<{
   levelName: string;
   level: string;
   style: React.CSSProperties;
-  handleClick: (word: Word, value: number) => void;
-}> = ({ words, levelName, level, style, handleClick }) => {
+}> = ({ words, levelName, level, style }) => {
   return (
     <>
       <div className={`${styles.cell} ${styles.header}`}>
@@ -19,11 +19,7 @@ const BingoRow: React.FC<{
         </div>
       </div>
       {words.map((word) => (
-        <BingoCell
-          cellContent={word}
-          key={word.string}
-          handleClick={handleClick}
-        />
+        <BingoCell cellContent={word} key={word.string} />
       ))}
     </>
   );

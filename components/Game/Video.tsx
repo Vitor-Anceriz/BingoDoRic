@@ -3,7 +3,7 @@
 import Image from "next/image";
 import styles from "./Game.module.css";
 import shuffleIcon from "../../assets/shuffle.png";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 
 function shuffleVideo() {
   //TODO: implement this function
@@ -13,8 +13,6 @@ function shuffleVideo() {
 const Video: React.FC = () => {
   const [videoId, setVideoId] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {});
 
   const extractVideoId = (url: string) => {
     try {
@@ -49,12 +47,9 @@ const Video: React.FC = () => {
   return (
     <div className={styles.video_wrapper}>
       <div className={styles.video_controls}>
-        <Image
-          className={styles.shuffleImg}
-          src={shuffleIcon}
-          alt="Random vídeo"
-          onClick={shuffleVideo}
-        />
+        <button className={styles.button_icon} onClick={shuffleVideo}>
+          <Image height={40} src={shuffleIcon} alt="Shuffle Icon" />
+        </button>
         <input
           type="text"
           name="youtubeUrl"
@@ -63,7 +58,9 @@ const Video: React.FC = () => {
           ref={inputRef}
           onKeyDown={handlePressEnter}
         />
-        <button onClick={handlePlay}>GO</button>
+        <button className={styles.button_icon} onClick={handlePlay}>
+          <Image src={shuffleIcon} alt="Play Icon" height={40} />
+        </button>
       </div>
       {videoId ? (
         <iframe

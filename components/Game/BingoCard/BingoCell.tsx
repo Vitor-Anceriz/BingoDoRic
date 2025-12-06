@@ -1,17 +1,33 @@
+"use client";
 import { Word } from "@/app/models/GameModel";
 import styles from "./BingoCard.module.css";
+import { IncrementWordCount, DecrementWordCount } from "@/lib/gameSlice";
+import ActionButton from "@/components/ActionButton";
+import { useAppDispatch } from "@/lib/hooks";
 
 const BingoCell: React.FC<{
   cellContent: Word;
-  handleClick: (word: Word, value: number) => void;
-}> = ({ cellContent, handleClick }) => {
+}> = ({ cellContent }) => {
+  const dispatch = useAppDispatch();
+
   return (
-    <div className={styles.cell} onClick={() => handleClick(cellContent, 1)}>
+    <div
+      className={styles.cell}
+      onClick={() => dispatch(IncrementWordCount(cellContent))}
+    >
       {cellContent.string}
       <div className={styles.cellControls}>
-        <button className={styles.button_minus} onClick={() => handleClick(cellContent, -1)}>-</button>
+        <ActionButton
+          className={styles.button_minus}
+          action={DecrementWordCount(cellContent)}
+          disabled={cellContent.counter <= 0}
+        >
+          -
+        </ActionButton>
         <span className={styles.counter}>{cellContent.counter}</span>
-        <button className={styles.button_plus} onClick={() => handleClick(cellContent, 1)}>+</button>
+        <ActionButton className={styles.button_plus} action={IncrementWordCount(cellContent)}>
+          +
+        </ActionButton>
       </div>
     </div>
   );
